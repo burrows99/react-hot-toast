@@ -5,7 +5,7 @@
     "domain": "fullstack",
     "scope": {
         "include": [
-            "repro-app/src/**",
+            "repro-app/**",
             "src/core/**"
         ]
     },
