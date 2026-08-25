@@ -1,0 +1,64 @@
+{
+    "schema": "swe-verify/plan@1",
+    "id": "loading-toast-stays-visible",
+    "intent": "loading toast stays visible for the full duration of toast.promise even when a global toastOptions.duration is set",
+    "domain": "fullstack",
+    "scope": {
+        "include": [
+            "repro-app/**",
+            "src/core/**"
+        ]
+    },
+    "fixture": {
+        "kind": "process",
+        "language": "ts",
+        "program": "repro-app/node_modules/.bin/vite",
+        "args": [
+            "repro-app",
+            "--config",
+            "repro-app/vite.config.ts",
+            "--port",
+            "5183",
+            "--strictPort",
+            "--host",
+            "127.0.0.1"
+        ],
+        "baseUrl": "http://127.0.0.1:5183"
+    },
+    "steps": [
+        {
+            "seq": 1,
+            "driver": "web",
+            "action": "goto",
+            "args": {
+                "path": "/"
+            }
+        },
+        {
+            "seq": 2,
+            "driver": "web",
+            "action": "click",
+            "args": {
+                "selector": "#start"
+            }
+        },
+        {
+            "seq": 3,
+            "driver": "web",
+            "action": "waitFor",
+            "args": {
+                "selector": "#tick[data-elapsed=\"7\"]"
+            }
+        }
+    ],
+    "assertions": [
+        {
+            "id": "a1",
+            "kind": "ui-text",
+            "afterStep": 3,
+            "expect": {
+                "visible": "Loading data..."
+            }
+        }
+    ]
+}
