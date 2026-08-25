@@ -53,7 +53,19 @@ export default function App() {
       <button id="start" onClick={startPromise}>
         Start 8s promise
       </button>
-      <p id="tick">SECONDS_ELAPSED {tick}</p>
+      {/*
+        data-elapsed (not visible text) is what the verification plan waits
+        on, via a CSS attribute selector rather than a text match: the
+        --record caption card for a text-based `waitFor` step echoes the
+        target text back into the page as an overlay banner ("Wait for
+        SECONDS_ELAPSED 6"), which a text locator then matches against
+        *itself* and resolves immediately instead of waiting for the real
+        counter. A selector on a non-visible attribute has no such caption
+        text to collide with.
+      */}
+      <p id="tick" data-elapsed={tick}>
+        SECONDS_ELAPSED {tick}
+      </p>
     </div>
   );
 }

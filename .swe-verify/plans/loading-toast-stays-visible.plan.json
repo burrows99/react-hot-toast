@@ -47,7 +47,7 @@
             "driver": "web",
             "action": "waitFor",
             "args": {
-                "text": "SECONDS_ELAPSED 6"
+                "selector": "#tick[data-elapsed=\"7\"]"
             }
         }
     ],
