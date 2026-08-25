@@ -216,7 +216,12 @@ export const useStore = (
     duration:
       t.duration ||
       toastOptions[t.type]?.duration ||
-      toastOptions?.duration ||
+      // A `loading` toast defaults to an infinite duration (it should stay
+      // up until the promise it is tracking settles). The *global*
+      // `toastOptions.duration` must not override that — only an explicit
+      // per-toast or per-type duration may. See:
+      // https://github.com/timolins/react-hot-toast/issues/132
+      (t.type === 'loading' ? undefined : toastOptions?.duration) ||
       defaultTimeouts[t.type],
     style: {
       ...toastOptions.style,
